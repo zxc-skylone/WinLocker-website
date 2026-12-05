@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinLocker | by zxc-skylone</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        body.loading {
+            overflow: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #888;
+        }
+
+        a {
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 1px solid #555;
+            transition: border-color 0.3s;
+        }
+
+        a:hover {
+            border-color: #fff;
+        }
+
+        .wrapper {
+            width: 100%;
+            padding: 0 40px;
+        }
+
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 1px solid #222;
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-container span {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .btn-header {
+            border: 1px solid #444;
+            padding: 10px 20px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-header:hover {
+            background: #222;
+            border-color: #fff;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+
+        .screen-container {
+            position: relative;
+            width: 100%;
+            margin-bottom: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arrow {
+            font-size: 4rem;
+            color: #444;
+            cursor: pointer;
+            padding: 0 30px;
+            user-select: none;
+            transition: color 0.3s;
+            z-index: 10;
+        }
+
+        .arrow:hover {
+            color: #fff;
+        }
+
+        .screen-frame {
+            border: 1px solid #333;
+            width: 100%;
+            height: 500px;
+            display: flex;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+
+        .slide-password {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .slide-password h2 {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .slide-password p {
+            font-size: 0.95rem;
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 800px;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .input-group input {
+            background: #000;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 10px 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            width: 250px;
+            outline: none;
+        }
+
+        .input-group button {
+            background: #222;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 10px 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .input-group button:hover {
+            background: #333;
+        }
+
+        .error-text {
+            color: #ff5555;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            display: block;
+        }
+
+
+        .slide-splash {
+            flex-direction: row;
+            position: relative;
+        }
+
+        .splash-terminal {
+            width: 50%;
+            padding: 20px;
+            text-align: left;
+            font-size: 0.85rem;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .splash-terminal .term-line {
+            margin-bottom: 5px;
+        }
+
+        .splash-center {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .splash-center img {
+            max-height: 120px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+        }
+
+        .splash-center h2 {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 2rem;
+            color: #ddd;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: normal;
+            margin-bottom: 40px;
+            border-left: 4px solid #fff;
+            padding-left: 15px;
+        }
+
+
+        .description {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 80px;
+            letter-spacing: 0.5px;
+        }
+
+        .description span {
+            color: #ff5555;
+        }
+
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 80px;
+        }
+
+        .feature-card {
+            border: 1px solid #222;
+            padding: 30px;
+            background: #050505;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #555;
+        }
+
+        .feature-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.5;
+        }
+
+
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 80px;
+            gap: 20px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            border-top: 2px solid #333;
+            padding-top: 20px;
+        }
+
+        .step-num {
+            font-size: 2.5rem;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .step h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        .vt-section {
+            margin-bottom: 80px;
+        }
+
+        .vt-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0a0a0a;
+            border: 1px solid #222;
+            font-size: 0.9rem;
+        }
+
+        .vt-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid #1a1a1a;
+            width: 50%;
+        }
+
+        .vt-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .vt-table td:nth-child(odd) {
+            border-right: 1px solid #1a1a1a;
+        }
+
+        .vt-name {
+            display: inline-block;
+            width: 140px;
+            color: #ddd;
+        }
+
+        .vt-status {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .vt-status::before {
+            content: '○';
+            margin-right: 5px;
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        .vt-warning {
+            color: #ff5555;
+        }
+
+
+        .faq-section {
+            margin-bottom: 80px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #222;
+            padding: 20px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .faq-a {
+            font-size: 0.95rem;
+            color: #888;
+            line-height: 1.6;
+        }
+
+
+        .code-section {
+            margin-bottom: 100px;
+            border: 1px solid #222;
+            padding: 40px;
+            background: #050505;
+        }
+
+        .repo-link {
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+
+        .code-list {
+            list-style-type: none;
+            font-size: 1.1rem;
+            line-height: 2;
+        }
+
+        .code-list li::before {
+            content: '→';
+            margin-right: 10px;
+            color: #555;
+        }
+
+        .code-list li a {
+            border-bottom: 1px solid #555;
+            color: #ccc;
+        }
+
+        .code-list li a:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #222;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: #ff5555;
+        }
+
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            z-index: 9999;
+            display: flex;
+            transition: opacity 0.5s ease;
+        }
+
+        #splash-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .splash-term {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 0.85rem;
+            color: #ccc;
+            line-height: 1.8;
+            text-align: left;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+        }
+
+        .splash-term .term-line {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .splash-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .splash-center img {
+            max-height: 80px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
+        }
+
+        .splash-center h1 {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 2.5rem;
+            color: #ddd;
+            letter-spacing: 4px;
+            font-weight: 600;
+        }
+
+
+        @media (max-width: 768px) {
+            .wrapper {
+                padding: 0 20px;
+            }
+
+            .description {
+                font-size: 1.1rem;
+            }
+
+            .code-list {
+                font-size: 0.95rem;
+            }
+
+            .repo-link {
+                font-size: 1rem;
+            }
+
+            .arrow {
+                display: none;
+            }
+
+            .screen-frame {
+                height: auto;
+            }
+
+            .slide {
+                padding: 20px;
+            }
+
+            .slide-password {
+                min-height: 400px;
+            }
+
+            .input-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .vt-table td {
+                display: block;
+                width: 100%;
+                border-right: none !important;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .screen-content h2 {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .slide-splash {
+                flex-direction: column-reverse;
+            }
+
+            .splash-terminal {
+                width: 100%;
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            .splash-center {
+                width: 100%;
+            }
+
+            .splash-term {
+                font-size: 0.7rem;
+            }
+
+            .splash-center h1 {
+                font-size: 1.5rem;
+            }
+
+            .splash-center img {
+                max-height: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body class="loading">
+
+
+    <div id="splash-screen">
+        <div class="splash-term" id="term-output">
+            <div class="term-line">Booting Windows...</div>
+        </div>
+        <div class="splash-center">
+            <img src="img.png" alt="Eye Logo" onerror="this.style.display='none'">
+            <h1>ВАС ЗАМЕТИЛИ</h1>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <div class="content">
+
+            <header>
+                <div class="logo-container">
+                    <img src="img.png" alt="Eye Logo"
+                        onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z\'/><circle cx=\'12\' cy=\'12\' r=\'3\'/></svg>'">
+                    <span>WinLocker</span>
+                </div>
+                <a href="https://github.com/zxc-skylone/winlocker" class="btn-header">Скачать с GitHub</a>
+            </header>
+
+
+            <div class="screen-container">
+                <div class="arrow" onclick="changeSlide(-1)">&lt;</div>
+                <div class="screen-frame">
+
+
+                    <div class="slide slide-password active" id="slide-1">
+                        <h2>Windows заблокирован</h2>
+                        <p>Упс! Вы подверглись хакерской атаке и теперь Ваш компьютер заблокирован, а все имеющиеся
+                            диски и файлы на них зашифрованы хакерской группировкой. Любые действия, связанные с
+                            попыткой наебать систему нанесут непоправимый вред Вашему компьютеру и приведут к потере
+                            всех важных файлов без возможности восстановления.<br>При попытке снять блокировку все ваши
+                            данные будут выгружены в сеть и будет подана рекурсивная нагрузка на ваш процессор, что
+                            приведет к его неисправности. У вас есть 48 часов с момента запуска чтобы ввести код.</p>
+                        <div class="input-group">
+                            <input type="password" value="1234" readonly>
+                            <button>Подтвердить</button>
+                        </div>
+                        <span class="error-text">Неверный пароль.</span>
+                    </div>
+
+
+                    <div class="slide slide-splash" id="slide-2">
+                        <div class="splash-terminal">
+                            <div class="term-line">Booting Windows...</div>
+                            <div class="term-line">PC Name: WIN-USER-8932</div>
+                            <div class="term-line">User: Admin</div>
+                            <div class="term-line">IP: 192.168.1.45</div>
+                            <div class="term-line">MAC: 00:1A:2B:3C:4D:5E</div>
+                            <div class="term-line">Wi-Fi: Home_Network_5G</div>
+                        </div>
+                        <div class="splash-center">
+                            <img src="img.png" alt="Eye Logo" onerror="this.style.display='none'">
+                            <h2>ВАС ЗАМЕТИЛИ</h2>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="arrow" onclick="changeSlide(1)">&gt;</div>
+            </div>
+
+
+            <p class="description">
+                WinLocker написан на Python, блокирует клавиши: <span>Esc, Win, Tab, Ctrl, Shift, Alt, Del</span> и все
+                сочетания клавиш с ними. Также блокирует программы: <span>Диспетчер задач, настройки</span>.
+            </p>
+
+
+            <h3 class="section-title">Возможности</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>Перехват клавиатуры</h4>
+                    <p>Низкоуровневый хук (WH_KEYBOARD_LL) полностью блокирует системные клавиши, включая Win, Alt+Tab,
+                        Ctrl+Esc.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Завершение процессов</h4>
+                    <p>Встроенный AppBlocker в реальном времени закрывает диспетчер задач, настройки и другие
+                        нежелательные программы.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Защита от перезагрузки</h4>
+                    <p>Состояние таймера сохраняется на диск. Перезагрузка ПК не поможет обойти задержку между попытками
+                        ввода пароля.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Кастомный билдер</h4>
+                    <p>Графическая утилита позволяет собрать .exe с вашим паролем, текстом, иконкой и таймером за пару
+                        кликов.</p>
+                </div>
+            </div>
+
+
+            <h3 class="section-title">Как это работает</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <h4>Скачивание</h4>
+                    <p>Клонируй репозиторий или скачай архив с исходным кодом с GitHub.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <h4>Настройка</h4>
+                    <p>Запусти builder.bat, укажи пароль, текст угрозы и иконку.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <h4>Сборка</h4>
+                    <p>Нажми «Собрать EXE». Скрипт автоматически установит PyInstaller и упакует проект.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">04</div>
+                    <h4>Запуск</h4>
+                    <p>Готовый файл появится в папке dist. При запуске он пропишется в автозагрузку.</p>
+                </div>
+            </div>
+
+
+            <div class="vt-section">
+                <h3 class="section-title">Обходит 2/49 (VirusTotal):</h3>
+                <table class="vt-table">
+                    <tr>
+                        <td><span class="vt-name">SecureAge</span> <span class="vt-status vt-warning">Malicious</span>
+                        </td>
+                        <td><span class="vt-name">SentinelOne (Static ML)</span> <span
+                                class="vt-status vt-warning">Static AI - Suspicious PE</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">AhnLab-V3</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">AILCloud</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Antiy-AVL</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">Avira (no cloud)</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">ClamAV</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">CMC</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Cynet</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">Elastic</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">eScan</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">Fortinet</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Google</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">Gridinsoft (no cloud)</span> <span class="vt-status">Undetected</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Huorong</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">Ikarus</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">K7AntiVirus</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">K7GW</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Kingsoft</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">Lionic</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Malwarebytes</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">MaxSecure</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">McAfee Scanner</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">Palo Alto Networks</span> <span class="vt-status">Undetected</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Sangfor Engine Zero</span> <span class="vt-status">Undetected</span>
+                        </td>
+                        <td><span class="vt-name">Sophos</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">SUPERAntiSpyware</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">Symantec</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">TACHYON</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">Trapmine</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">VBA32</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">VIPRE</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">VirIT</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">ViRobot</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Webroot</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">WithSecure</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Yandex</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">ZoneAlarm by Check Point</span> <span
+                                class="vt-status">Undetected</span></td>
+                    </tr>
+                </table>
+            </div>
+
+
+            <div class="faq-section">
+                <h3 class="section-title">FAQ</h3>
+                <div class="faq-item">
+                    <div class="faq-q">Это безопасно для моего ПК?</div>
+                    <div class="faq-a">Сам по себе скрипт не ворует данные и не шифрует файлы. Он лишь блокирует экран и
+                        клавиатуру. Однако всегда проверяйте код перед запуском.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Работает ли это на Windows 7, 10, 11?</div>
+                    <div class="faq-a">Да, скрипт использует стандартные функции WinAPI, которые поддерживаются во всех
+                        актуальных версиях Windows (7, 10, 11).</div>
+                </div>
+            </div>
+
+
+            <div class="code-section">
+                <h3 class="section-title" style="border:none; padding:0; margin-bottom:20px;">Полный исходный код:</h3>
+                <div class="repo-link">
+                    репозиторий – <a href="https://github.com/zxc-skylone/winlocker"
+                        target="_blank">https://github.com/zxc-skylone/winlocker</a>
+                </div>
+                <ul class="code-list">
+                    <li><a href="https://github.com/zxc-skylone/winlocker/blob/main/locker.py"
+                            target="_blank">locker.py</a>
+                    <li><a href="https://github.com/zxc-skylone/winlocker/blob/main/builder.py"
+                            target="_blank">builder.py</a>
+                    <li><a href="https://github.com/zxc-skylone/winlocker/blob/main/builder.bat"
+                            target="_blank">builder.bat</a>
+                    <li><a href="https://github.com/zxc-skylone/winlocker/blob/main/build.bat"
+                            target="_blank">build.bat</a>
+                </ul>
+            </div>
+
+
+            <footer>
+                &copy; 2026 WinLocker. Все права не защищены. <br>
+                <span>zxc-skylone</span>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const splash = document.getElementById('splash-screen');
+            const termOutput = document.getElementById('term-output');
+
+            const getRandomIp = () => `192.168.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
+            const getRandomMac = () => {
+                let mac = [];
+                for (let i = 0; i < 6; i++) {
+                    mac.push(Math.floor(Math.random() * 255).toString(16).padStart(2, '0').toUpperCase());
+                }
+                return mac.join(':');
+            };
+            const getRandomWifi = () => {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                let res = '';
+                for (let i = 0; i < 8; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+                return `Wi-Fi_${res}`;
+            };
+
+            const dataLines = [
+                `PC Name: WIN-USER-${Math.floor(Math.random() * 9000 + 1000)}`,
+                `User:    User${Math.floor(Math.random() * 99)}`,
+                `IP:      ${getRandomIp()}`,
+                `MAC:     ${getRandomMac()}`,
+                `Wi-Fi:   ${getRandomWifi()}`
+            ];
+
+            let currentLine = 0;
+
+            const addLine = () => {
+                if (currentLine < dataLines.length) {
+                    const span = document.createElement('div');
+                    span.className = 'term-line';
+                    span.textContent = dataLines[currentLine];
+                    termOutput.appendChild(span);
+                    currentLine++;
+                    setTimeout(addLine, 500);
+                }
+            };
+
+            setTimeout(addLine, 100);
+
+            setTimeout(() => {
+                splash.classList.add('hidden');
+                document.body.classList.remove('loading');
+
+                setTimeout(() => {
+                    splash.remove();
+                }, 500);
+            }, 3000);
+        });
+
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+
+            if (index >= slides.length) currentSlide = 0;
+            else if (index < 0) currentSlide = slides.length - 1;
+            else currentSlide = index;
+
+            slides[currentSlide].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+    </script>
+</body>
+
+</html>
