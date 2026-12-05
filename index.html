@@ -152,8 +152,13 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
 
         .slide-password {
@@ -256,138 +261,20 @@
             font-weight: 600;
         }
 
+        /* Обновленный стиль для слайда с картинкой билдера */
         .slide-builder {
-            padding: 10px !important;
+            padding: 0 !important;
             align-items: center;
             justify-content: center;
             background: #000;
-        }
-
-        .bl-window {
-            width: 540px;
-            background: #1e1e1e;
-            border: 1px solid #333;
-            border-radius: 4px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.8);
-            display: flex;
-            flex-direction: column;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             overflow: hidden;
         }
 
-        .bl-titlebar {
-            background: #2d2d2d;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 10px;
-            border-bottom: 1px solid #111;
-            flex-shrink: 0;
-        }
-        
-        .bl-titlebar .bl-title-text {
-            font-size: 0.75rem;
-            color: #ccc;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        
-        .bl-titlebar .bl-win-controls {
-            display: flex;
-            gap: 15px;
-            font-size: 0.85rem;
-            color: #aaa;
-            font-family: Arial, sans-serif;
-        }
-
-        .bl-content {
-            padding: 20px 25px;
-        }
-
-        .bl-content h2 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #fff;
-        }
-
-        .bl-content .bl-sub {
-            font-size: 0.8rem;
-            color: #aaa;
-            margin-bottom: 15px;
-        }
-
-        .bl-form {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .bl-field label {
+        .slide-builder img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
             display: block;
-            font-size: 0.8rem;
-            color: #ccc;
-            margin-bottom: 4px;
-        }
-
-        .bl-field input[type="text"],
-        .bl-field input[type="password"],
-        .bl-field textarea {
-            width: 100%;
-            background: #2a2a2a;
-            border: 1px solid #444;
-            color: #fff;
-            padding: 6px 10px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 0.85rem;
-            outline: none;
-            border-radius: 2px;
-            resize: none;
-        }
-
-        .bl-field textarea {
-            height: 110px;
-            line-height: 1.4;
-        }
-
-        .bl-file-row {
-            display: flex;
-            gap: 10px;
-        }
-
-        .bl-file-row input {
-            flex: 1;
-        }
-
-        .bl-file-row button {
-            background: #333;
-            border: 1px solid #555;
-            color: #ccc;
-            padding: 0 12px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            border-radius: 2px;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .bl-submit {
-            margin-top: 15px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .bl-submit button {
-            background: #d0d0d0;
-            color: #000;
-            border: none;
-            padding: 8px 30px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            border-radius: 3px;
-            cursor: pointer;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         .section-title {
@@ -501,7 +388,7 @@
 
         .vt-name {
             display: inline-block;
-            width: 140px;
+            width: 160px;
             color: #ddd;
         }
 
@@ -519,6 +406,10 @@
 
         .vt-warning {
             color: #ff5555;
+        }
+
+        .vt-warning::before {
+            content: '●';
         }
 
         .faq-section {
@@ -653,28 +544,89 @@
         }
 
         @media (max-width: 768px) {
-            .wrapper { padding: 0 20px; }
-            .description { font-size: 1.1rem; }
-            .code-list { font-size: 0.95rem; }
-            .repo-link { font-size: 1rem; }
-            .arrow { display: none; }
-            .screen-frame { height: auto; min-height: 650px; }
-            .slide { padding: 20px; }
-            .slide-password { min-height: 500px; }
-            .input-group { flex-direction: column; align-items: center; }
-            .vt-table td { display: block; width: 100%; border-right: none !important; }
-            header { flex-direction: column; gap: 20px; text-align: center; }
-            .screen-content h2 { font-size: 1.3rem; }
-            .section-title { font-size: 1.5rem; }
-            .slide-splash { flex-direction: column-reverse; }
-            .splash-terminal { width: 100%; text-align: center; margin-top: 20px; }
-            .splash-center { width: 100%; }
-            .splash-term { font-size: 0.7rem; }
-            .splash-center h1 { font-size: 1.5rem; }
-            .splash-center img { max-height: 120px; }
-            
-            .bl-window { width: 100%; }
-            .slide-builder { padding: 10px !important; }
+            .wrapper {
+                padding: 0 20px;
+            }
+
+            .description {
+                font-size: 1.1rem;
+            }
+
+            .code-list {
+                font-size: 0.95rem;
+            }
+
+            .repo-link {
+                font-size: 1rem;
+            }
+
+            .arrow {
+                display: none;
+            }
+
+            .screen-frame {
+                height: auto;
+                min-height: 650px;
+            }
+
+            .slide {
+                padding: 20px;
+            }
+
+            .slide-password {
+                min-height: 500px;
+            }
+
+            .input-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .vt-table td {
+                display: block;
+                width: 100%;
+                border-right: none !important;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .screen-content h2 {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .slide-splash {
+                flex-direction: column-reverse;
+            }
+
+            .splash-terminal {
+                width: 100%;
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            .splash-center {
+                width: 100%;
+            }
+
+            .splash-term {
+                font-size: 0.7rem;
+            }
+
+            .splash-center h1 {
+                font-size: 1.5rem;
+            }
+
+            .splash-center img {
+                max-height: 120px;
+            }
         }
     </style>
 </head>
@@ -737,58 +689,10 @@
                         </div>
                     </div>
 
+                    <!-- Заменено на изображение -->
                     <div class="slide slide-builder" id="slide-3">
-                        <div class="bl-window">
-                            <div class="bl-titlebar">
-                                <div class="bl-title-text">
-                                    <img src="img.png" style="width:14px; height:14px; object-fit:contain;" onerror="this.style.display='none'">
-                                    Builder WinLocker by Skylone...
-                                </div>
-                                <div class="bl-win-controls">
-                                    <span>—</span>
-                                    <span>□</span>
-                                    <span>✕</span>
-                                </div>
-                            </div>
-                            
-                            <div class="bl-content">
-                                <h2>Сборка .exe Винлокера</h2>
-                                <div class="bl-sub">Заполни поля и нажми «Собрать EXE»</div>
-                                
-                                <div class="bl-form">
-                                    <div class="bl-field">
-                                        <label>Название (имя exe и подпись в автозапуске):</label>
-                                        <input type="text" value="WinLocker" readonly>
-                                    </div>
-                                    <div class="bl-field">
-                                        <label>Заголовок на экране блокировки:</label>
-                                        <input type="text" value="Windows заблокирован" readonly>
-                                    </div>
-                                    <div class="bl-field">
-                                        <label>Пароль для разблокировки:</label>
-                                        <input type="password" value="1337" readonly>
-                                    </div>
-                                    <div class="bl-field">
-                                        <label>Задержка после попытки (сек):</label>
-                                        <input type="text" value="15" readonly>
-                                    </div>
-                                    <div class="bl-field">
-                                        <label>Текст сообщения:</label>
-                                        <textarea readonly>Упс! Вы подверглись хакерской атаке и теперь Ваш компьютер заблокирован, а все имеющиеся диски и файлы на них зашифрованы хакерской группировкой. Любые действия, связанные с попыткой наебать систему нанесут непоправимый вред Вашему компьютеру и приведут к потере всех важных файлов без возможности восстановления. При попытке снять блокировку все ваши данные будут выгружены в сеть и будет подана рекурсивная нагрузка на ваш процессор, что приведет к его неисправности. У вас есть 48 часов с момента запуска чтобы ввести код.</textarea>
-                                    </div>
-                                    <div class="bl-field">
-                                        <label>Иконка для exe (необязательно):</label>
-                                        <div class="bl-file-row">
-                                            <input type="text" readonly>
-                                            <button>Выбрать...</button>
-                                        </div>
-                                    </div>
-                                    <div class="bl-submit">
-                                        <button>Собрать EXE</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <img src="builder.png" alt="WinLocker Builder"
+                            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%231e1e1e\'/><text x=\'50%\' y=\'50%\' fill=\'%23666\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\' dominant-baseline=\'middle\'>builder.png</text></svg>'">
                     </div>
 
                 </div>
@@ -849,90 +753,78 @@
             </div>
 
             <div class="vt-section">
-                <h3 class="section-title">Обходит 2/49 (VirusTotal):</h3>
+                <h3 class="section-title">Обходит <span style="color: rgb(128, 0, 0);">1</span> / <span
+                        style="color: green;">67</span> (VirusTotal):</h3>
                 <table class="vt-table">
                     <tr>
-                        <td><span class="vt-name">SecureAge</span> <span class="vt-status vt-warning">Malicious</span>
+                        <td><span class="vt-name">Bkav Pro</span> <span
+                                class="vt-status vt-warning">W32.Malware.404237FF</span></td>
+                        <td><span class="vt-name">Acronis (Static ML)</span> <span class="vt-status">Undetected</span>
                         </td>
-                        <td><span class="vt-name">SentinelOne (Static ML)</span> <span
-                                class="vt-status vt-warning">Static AI - Suspicious PE</span></td>
                     </tr>
                     <tr>
                         <td><span class="vt-name">AhnLab-V3</span> <span class="vt-status">Undetected</span></td>
                         <td><span class="vt-name">AILCloud</span> <span class="vt-status">Undetected</span></td>
                     </tr>
                     <tr>
+                        <td><span class="vt-name">ALYac</span> <span class="vt-status">Undetected</span></td>
                         <td><span class="vt-name">Antiy-AVL</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Arcabit</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">Arctic Wolf</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Avast</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">AVG</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
                         <td><span class="vt-name">Avira (no cloud)</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">BitDefender</span> <span class="vt-status">Undetected</span></td>
                     </tr>
                     <tr>
-                        <td><span class="vt-name">ClamAV</span> <span class="vt-status">Undetected</span></td>
                         <td><span class="vt-name">CMC</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">CrowdStrike Falcon</span> <span class="vt-status">Undetected</span>
+                        </td>
                     </tr>
                     <tr>
+                        <td><span class="vt-name">CTX</span> <span class="vt-status">Undetected</span></td>
                         <td><span class="vt-name">Cynet</span> <span class="vt-status">Undetected</span></td>
-                        <td><span class="vt-name">Elastic</span> <span class="vt-status">Undetected</span></td>
                     </tr>
                     <tr>
+                        <td><span class="vt-name">DeepInstinct</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">DrWeb</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Elastic</span> <span class="vt-status">Undetected</span></td>
                         <td><span class="vt-name">eScan</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">Emsisoft</span> <span class="vt-status">Undetected</span></td>
                         <td><span class="vt-name">Fortinet</span> <span class="vt-status">Undetected</span></td>
                     </tr>
                     <tr>
+                        <td><span class="vt-name">ESET-NOD32</span> <span class="vt-status">Undetected</span></td>
                         <td><span class="vt-name">Google</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="vt-name">GData</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">Huorong</span> <span class="vt-status">Undetected</span></td>
+                    </tr>
+                    <tr>
                         <td><span class="vt-name">Gridinsoft (no cloud)</span> <span class="vt-status">Undetected</span>
                         </td>
+                        <td><span class="vt-name">Jiangmin</span> <span class="vt-status">Undetected</span></td>
                     </tr>
                     <tr>
-                        <td><span class="vt-name">Huorong</span> <span class="vt-status">Undetected</span></td>
                         <td><span class="vt-name">Ikarus</span> <span class="vt-status">Undetected</span></td>
-                    </tr>
-                    <tr>
-                        <td><span class="vt-name">K7AntiVirus</span> <span class="vt-status">Undetected</span></td>
                         <td><span class="vt-name">K7GW</span> <span class="vt-status">Undetected</span></td>
                     </tr>
                     <tr>
-                        <td><span class="vt-name">Kingsoft</span> <span class="vt-status">Undetected</span></td>
-                        <td><span class="vt-name">Lionic</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">K7AntiVirus</span> <span class="vt-status">Undetected</span></td>
+                        <td><span class="vt-name">Microsoft</span> <span class="vt-status">Undetected</span></td>
                     </tr>
-                    <tr>
-                        <td><span class="vt-name">Malwarebytes</span> <span class="vt-status">Undetected</span></td>
-                        <td><span class="vt-name">MaxSecure</span> <span class="vt-status">Undetected</span></td>
-                    </tr>
-                    <tr>
-                        <td><span class="vt-name">McAfee Scanner</span> <span class="vt-status">Undetected</span></td>
-                        <td><span class="vt-name">Palo Alto Networks</span> <span class="vt-status">Undetected</span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><span class="vt-name">Sangfor Engine Zero</span> <span class="vt-status">Undetected</span>
-                        </td>
-                        <td><span class="vt-name">Sophos</span> <span class="vt-status">Undetected</span></td>
-                    </tr>
-                    <tr>
-                        <td><span class="vt-name">SUPERAntiSpyware</span> <span class="vt-status">Undetected</span></td>
-                        <td><span class="vt-name">Symantec</span> <span class="vt-status">Undetected</span></td>
-                    </tr>
-                    <tr>
-                        <td><span class="vt-name">TACHYON</span> <span class="vt-status">Undetected</span></td>
-                        <td><span class="vt-name">Trapmine</span> <span class="vt-status">Undetected</span></td>
-                    </tr>
-                    <tr>
-                        <td><span class="vt-name">VBA32</span> <span class="vt-status">Undetected</span></td>
-                        <td><span class="vt-name">VIPRE</span> <span class="vt-status">Undetected</span></td>
-                    </tr>
-                    <tr>
-                        <td><span class="vt-name">VirIT</span> <span class="vt-status">Undetected</span></td>
-                        <td><span class="vt-name">ViRobot</span> <span class="vt-status">Undetected</span></td>
-                    </tr>
-                    <tr>
-                        <td><span class="vt-name">Webroot</span> <span class="vt-status">Undetected</span></td>
-                        <td><span class="vt-name">WithSecure</span> <span class="vt-status">Undetected</span></td>
-                    </tr>
-                    <tr>
-                        <td><span class="vt-name">Yandex</span> <span class="vt-status">Undetected</span></td>
-                        <td><span class="vt-name">ZoneAlarm by Check Point</span> <span
-                                class="vt-status">Undetected</span></td>
-                    </tr>
+                    
                 </table>
             </div>
 
@@ -963,8 +855,7 @@
                             target="_blank">builder.py</a>
                     <li><a href="https://github.com/zxc-skylone/winlocker/blob/main/builder.bat"
                             target="_blank">builder.bat</a>
-                    <li><a href="https://github.com/zxc-skylone/winlocker/blob/main/build.bat"
-                            target="_blank">build.bat</a>
+                    
                 </ul>
             </div>
 
