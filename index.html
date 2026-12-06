@@ -161,108 +161,8 @@
             }
         }
 
-        .slide-password {
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .slide-password h2 {
-            font-size: 1.6rem;
-            font-weight: bold;
-            margin-bottom: 25px;
-        }
-
-        .slide-password p {
-            font-size: 0.95rem;
-            color: #aaa;
-            line-height: 1.6;
-            margin-bottom: 40px;
-            max-width: 800px;
-        }
-
-        .input-group {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
-
-        .input-group input {
-            background: #000;
-            border: 1px solid #444;
-            color: #fff;
-            padding: 10px 15px;
-            font-family: 'Courier New', monospace;
-            font-size: 1.1rem;
-            width: 250px;
-            outline: none;
-        }
-
-        .input-group button {
-            background: #222;
-            border: 1px solid #444;
-            color: #fff;
-            padding: 10px 20px;
-            font-family: 'Courier New', monospace;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .input-group button:hover {
-            background: #333;
-        }
-
-        .error-text {
-            color: #ff5555;
-            font-size: 0.9rem;
-            margin-top: 15px;
-            display: block;
-        }
-
-        .slide-splash {
-            flex-direction: row;
-            position: relative;
-        }
-
-        .splash-terminal {
-            width: 50%;
-            padding: 20px;
-            text-align: left;
-            font-size: 0.85rem;
-            color: #ccc;
-            line-height: 1.8;
-        }
-
-        .splash-terminal .term-line {
-            margin-bottom: 5px;
-        }
-
-        .splash-center {
-            width: 50%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .splash-center img {
-            max-height: 120px;
-            margin-bottom: 20px;
-            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
-        }
-
-        .splash-center h2 {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 2rem;
-            color: #ddd;
-            letter-spacing: 2px;
-            font-weight: 600;
-        }
-
-        /* Обновленный стиль для слайда с картинкой билдера */
-        .slide-builder {
+        /* Обновленный стиль для слайдов с картинками */
+        .slide-image {
             padding: 0 !important;
             align-items: center;
             justify-content: center;
@@ -270,7 +170,7 @@
             overflow: hidden;
         }
 
-        .slide-builder img {
+        .slide-image img {
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
@@ -573,15 +473,6 @@
                 padding: 20px;
             }
 
-            .slide-password {
-                min-height: 500px;
-            }
-
-            .input-group {
-                flex-direction: column;
-                align-items: center;
-            }
-
             .vt-table td {
                 display: block;
                 width: 100%;
@@ -594,26 +485,8 @@
                 text-align: center;
             }
 
-            .screen-content h2 {
-                font-size: 1.3rem;
-            }
-
             .section-title {
                 font-size: 1.5rem;
-            }
-
-            .slide-splash {
-                flex-direction: column-reverse;
-            }
-
-            .splash-terminal {
-                width: 100%;
-                text-align: center;
-                margin-top: 20px;
-            }
-
-            .splash-center {
-                width: 100%;
             }
 
             .splash-term {
@@ -659,40 +532,22 @@
                 <div class="arrow" onclick="changeSlide(-1)">&lt;</div>
                 <div class="screen-frame">
 
-                    <div class="slide slide-password active" id="slide-1">
-                        <h2>Windows заблокирован</h2>
-                        <p>Упс! Вы подверглись хакерской атаке и теперь Ваш компьютер заблокирован, а все имеющиеся
-                            диски и файлы на них зашифрованы хакерской группировкой. Любые действия, связанные с
-                            попыткой наебать систему нанесут непоправимый вред Вашему компьютеру и приведут к потере
-                            всех важных файлов без возможности восстановления.<br>При попытке снять блокировку все ваши
-                            данные будут выгружены в сеть и будет подана рекурсивная нагрузка на ваш процессор, что
-                            приведет к его неисправности. У вас есть 48 часов с момента запуска чтобы ввести код.</p>
-                        <div class="input-group">
-                            <input type="password" value="1234" readonly>
-                            <button>Подтвердить</button>
-                        </div>
-                        <span class="error-text">Неверный пароль.</span>
+                    <!-- Слайд 1 -->
+                    <div class="slide slide-image active" id="slide-1">
+                        <img src="img-1.png" alt="Slide 1"
+                            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%231e1e1e\'/><text x=\'50%\' y=\'50%\' fill=\'%23666\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\' dominant-baseline=\'middle\'>img-1.png</text></svg>'">
                     </div>
 
-                    <div class="slide slide-splash" id="slide-2">
-                        <div class="splash-terminal">
-                            <div class="term-line">Booting Windows...</div>
-                            <div class="term-line">PC Name: WIN-USER-8932</div>
-                            <div class="term-line">User: Admin</div>
-                            <div class="term-line">IP: 192.168.1.45</div>
-                            <div class="term-line">MAC: 00:1A:2B:3C:4D:5E</div>
-                            <div class="term-line">Wi-Fi: Home_Network_5G</div>
-                        </div>
-                        <div class="splash-center">
-                            <img src="img.png" alt="Eye Logo" onerror="this.style.display='none'">
-                            <h2>ВАС ЗАМЕТИЛИ</h2>
-                        </div>
+                    <!-- Слайд 2 -->
+                    <div class="slide slide-image" id="slide-2">
+                        <img src="img-2.png" alt="Slide 2"
+                            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%231e1e1e\'/><text x=\'50%\' y=\'50%\' fill=\'%23666\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\' dominant-baseline=\'middle\'>img-2.png</text></svg>'">
                     </div>
 
-                    <!-- Заменено на изображение -->
-                    <div class="slide slide-builder" id="slide-3">
-                        <img src="builder.png" alt="WinLocker Builder"
-                            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%231e1e1e\'/><text x=\'50%\' y=\'50%\' fill=\'%23666\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\' dominant-baseline=\'middle\'>builder.png</text></svg>'">
+                    <!-- Слайд 3 -->
+                    <div class="slide slide-image" id="slide-3">
+                        <img src="img-3.png" alt="Slide 3"
+                            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%231e1e1e\'/><text x=\'50%\' y=\'50%\' fill=\'%23666\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\' dominant-baseline=\'middle\'>img-3.png</text></svg>'">
                     </div>
 
                 </div>
@@ -700,8 +555,10 @@
             </div>
 
             <p class="description">
-                WinLocker написан на Python, блокирует клавиши: <span>Esc, Win, Tab, Ctrl, Shift, Alt, Del</span> и все
-                сочетания клавиш с ними. Также блокирует программы: <span>Диспетчер задач, настройки</span>.
+                WinLocker написан на Python. Блокирует клавиши: <span>Esc, Win, Tab, Ctrl, Shift, Alt, Del</span> и все
+                сочетания с ними. Завершает процессы: <span>Диспетчер задач, настройки</span>. Делает фото с веб-камеры,
+                собирает данные о системе (IP, MAC, Wi-Fi, геолокация) и отправляет их в Telegram-бот. Управление ПК
+                полностью доступно через бота.
             </p>
 
             <h3 class="section-title">Возможности</h3>
@@ -717,14 +574,24 @@
                         нежелательные программы.</p>
                 </div>
                 <div class="feature-card">
-                    <h4>Защита от перезагрузки</h4>
-                    <p>Состояние таймера сохраняется на диск. Перезагрузка ПК не поможет обойти задержку между попытками
-                        ввода пароля.</p>
+                    <h4>Telegram-бот (Удаленное управление)</h4>
+                    <p>Получайте фото с камеры, статус ПК и управляйте жертвой командами <code>/del_locker</code> и
+                        <code>/del_permanently</code>.</p>
                 </div>
                 <div class="feature-card">
-                    <h4>Кастомный билдер</h4>
-                    <p>Графическая утилита позволяет собрать .exe с вашим паролем, текстом, иконкой и таймером за пару
-                        кликов.</p>
+                    <h4>Сбор данных и веб-камера</h4>
+                    <p>При запуске собирает IP, MAC, имя ПК, Wi-Fi и геолокацию. Делает снимок с веб-камеры через OpenCV
+                        и отправляет в TG.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Скрытность и автозагрузка</h4>
+                    <p>Копирует себя в системную папку Windows, прописывается в реестр (Run) и маскируется под
+                        системный процесс.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Продвинутый билдер</h4>
+                    <p>Собирает .exe через Nuitka. Автоматически генерирует папку с готовым скриптом Telegram-бота и
+                        инструкцией.</p>
                 </div>
             </div>
 
@@ -738,17 +605,24 @@
                 <div class="step">
                     <div class="step-num">02</div>
                     <h4>Настройка</h4>
-                    <p>Запусти builder.bat, укажи пароль, текст угрозы и иконку.</p>
+                    <p>Запусти <code>builder.bat</code>. Укажи пароль, текст угрозы, токен Telegram-бота и свой Chat
+                        ID.</p>
                 </div>
                 <div class="step">
                     <div class="step-num">03</div>
                     <h4>Сборка</h4>
-                    <p>Нажми «Собрать EXE». Скрипт автоматически установит PyInstaller и упакует проект.</p>
+                    <p>Нажми «Собрать EXE». Билдер установит Nuitka, скомпилирует файл и создаст папку с ботом.</p>
                 </div>
                 <div class="step">
                     <div class="step-num">04</div>
-                    <h4>Запуск</h4>
-                    <p>Готовый файл появится в папке dist. При запуске он пропишется в автозагрузку.</p>
+                    <h4>Запуск бота</h4>
+                    <p>Перейди в папку <code>dist/название_bot</code> и запусти <code>start_bot.bat</code>, чтобы проверить роботает ли бот. После откройте командную строку.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">05</div>
+                    <h4>Запуск EXE</h4>
+                    <p>Готовый файл появится в папке <code>dist</code>. Запусти его на ПК жертвы (требуются права
+                        администратора).</p>
                 </div>
             </div>
 
@@ -832,13 +706,27 @@
                 <h3 class="section-title">FAQ</h3>
                 <div class="faq-item">
                     <div class="faq-q">Это безопасно для моего ПК?</div>
-                    <div class="faq-a">Сам по себе скрипт не ворует данные и не шифрует файлы. Он лишь блокирует экран и
-                        клавиатуру. Однако всегда проверяйте код перед запуском.</div>
+                    <div class="faq-a">Сам по себе скрипт не шифрует ваши файлы. Он блокирует экран и клавиатуру,
+                        собирает данные и делает фото. Однако функции <code>/del_permanently</code> в боте удаляют все
+                        данные с дисков! Всегда проверяйте код перед запуском.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Что нужно для работы Telegram-бота?</div>
+                    <div class="faq-a">Вам понадобится токен бота (получить у <code>@BotFather</code>) и ваш Chat ID
+                        (можно узнать у <code>@userinfobot</code>). Билдер сам создаст папку с готовым скриптом бота и
+                        инструкцией.</div>
                 </div>
                 <div class="faq-item">
                     <div class="faq-q">Работает ли это на Windows 7, 10, 11?</div>
-                    <div class="faq-a">Да, скрипт использует стандартные функции WinAPI, которые поддерживаются во всех
-                        актуальных версиях Windows (7, 10, 11).</div>
+                    <div class="faq-a">Да, скрипт использует стандартные функции WinAPI и библиотеки, которые
+                        поддерживаются во всех актуальных версиях Windows (7, 10, 11). Требуются права администратора.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Как винлокер скрывается?</div>
+                    <div class="faq-a">После запуска он копирует себя в системную папку <code>C:\Windows\...</code>,
+                        прописывается в автозагрузку (реестр Run) и перезапускается из скрытого места. Состояние таймера
+                        сохраняется в <code>%LOCALAPPDATA%</code>.</div>
                 </div>
             </div>
 
@@ -861,7 +749,7 @@
 
             <footer>
                 &copy; 2026 WinLocker. Все права не защищены. <br>
-                <span>zxc-skylone</span>
+                <span>Skylone_</span>
             </footer>
         </div>
     </div>
