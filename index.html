@@ -443,6 +443,29 @@
             font-weight: 600;
         }
 
+        .video-section {
+            margin-bottom: 80px;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border: 1px solid #222;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
         @media (max-width: 768px) {
             .wrapper {
                 padding: 0 20px;
@@ -499,6 +522,10 @@
 
             .splash-center img {
                 max-height: 120px;
+            }
+
+            .video-section {
+                margin-bottom: 50px;
             }
         }
     </style>
@@ -576,7 +603,8 @@
                 <div class="feature-card">
                     <h4>Telegram-бот (Удаленное управление)</h4>
                     <p>Получайте фото с камеры, статус ПК и управляйте жертвой командами <code>/del_locker</code> и
-                        <code>/del_permanently</code>.</p>
+                        <code>/del_permanently</code>.
+                    </p>
                 </div>
                 <div class="feature-card">
                     <h4>Сбор данных и веб-камера</h4>
@@ -594,6 +622,17 @@
                         инструкцией.</p>
                 </div>
             </div>
+
+            <div class="video-section">
+                <h3 class="section-title">Видео обзор</h3>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/X9KyBIEAhQ8" title="WinLocker — видео обзор"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
 
             <h3 class="section-title">Как это работает</h3>
             <div class="steps">
@@ -616,7 +655,8 @@
                 <div class="step">
                     <div class="step-num">04</div>
                     <h4>Запуск бота</h4>
-                    <p>Перейди в папку <code>dist/название_bot</code> и запусти <code>start_bot.bat</code>, чтобы проверить роботает ли бот. После откройте командную строку.</p>
+                    <p>Перейди в папку <code>dist/название_bot</code> и запусти <code>start_bot.bat</code>, чтобы
+                        проверить роботает ли бот. После откройте командную строку.</p>
                 </div>
                 <div class="step">
                     <div class="step-num">05</div>
@@ -698,7 +738,7 @@
                         <td><span class="vt-name">K7AntiVirus</span> <span class="vt-status">Undetected</span></td>
                         <td><span class="vt-name">Microsoft</span> <span class="vt-status">Undetected</span></td>
                     </tr>
-                    
+
                 </table>
             </div>
 
@@ -743,7 +783,7 @@
                             target="_blank">builder.py</a>
                     <li><a href="https://github.com/zxc-skylone/winlocker/blob/main/builder.bat"
                             target="_blank">builder.bat</a>
-                    
+
                 </ul>
             </div>
 
